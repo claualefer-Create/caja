@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#274C77">
+<meta name="robots" content="noindex, nofollow">
+<title>Caja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style id="estilosCaja">body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#E7ECEF;color:#0F2229}.cargando{padding:2rem;text-align:center}</style>
+</head>
+<body>
+<p class="cargando" id="cargandoCaja">Cargando Caja…</p>
+<script>
+// Página de entrada de Caja fuera de Google (pedido del propietario, 2026-12-13): así la app no depende de las
+// cuentas de Google abiertas en el navegador. Trae la pantalla vigente del Servicio y entra con usuario y contraseña.
+// No contiene datos ni IDs: sólo la dirección pública del Servicio, que exige una sesión válida para todo.
+var URL_SERVICIO = 'https://script.google.com/macros/s/AKfycbzzXPPvwHQGXYmIUSKvHU1g8NiT6M0JHT4QKmNndjo3y6rYx-owZh6miKaIejW_xcIP/exec';
+var ENTORNO = 'PRODUCCION';
+var MODO_ACCESO = 'clave';
+(function cargar(intento) {
+  fetch(URL_SERVICIO + '?recurso=interfaz', { redirect: 'follow' }).then(function (r) { return r.json(); }).then(function (p) {
+    document.getElementById('estilosCaja').textContent = p.css;
+    document.body.innerHTML = p.cuerpo;
+    var s = document.createElement('script');
+    s.textContent = p.js;
+    document.body.appendChild(s);
+  }).catch(function () {
+    if (intento < 2) return setTimeout(function () { cargar(intento + 1); }, 1500);
+    document.getElementById('cargandoCaja').textContent = 'No se pudo cargar la aplicación. Revisá la conexión y volvé a abrirla.';
+  });
+})(0);
+</script>
+</body>
+</html>
